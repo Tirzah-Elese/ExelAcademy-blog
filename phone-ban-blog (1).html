@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Ban the Phone — Teach the Child | ExelAcademy Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #e63946;
+    --gold: #f4a261;
+    --teal: #2a9d8f;
+    --light: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── MASTHEAD ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  header .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+  }
+  header .tag {
+    background: var(--accent);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-size: 0.7rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    padding: 80px 60px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    background: var(--ink);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    z-index: 3;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    color: var(--paper);
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+  }
+  .hero-title span { color: var(--accent); display: block; }
+
+  .hero-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: rgba(245,240,232,0.7);
+    max-width: 380px;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+  .hero-meta strong { color: var(--gold); }
+
+  /* ── PHONE VISUAL ── */
+  .hero-right {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(244,162,97,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(42,157,143,0.1) 0%, transparent 50%);
+  }
+
+  /* Floating icons */
+  .float-icon {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    animation: drift 6s ease-in-out infinite;
+  }
+  .float-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+  .float-icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+  .float-icon:nth-child(3) { bottom: 30%; left: 8%; animation-delay: 2s; }
+  .float-icon:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 1.5s; }
+  .float-icon:nth-child(5) { top: 50%; left: 5%; animation-delay: 0.5s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* CSS Phone */
+  .phone-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .phone {
+    width: 200px;
+    height: 380px;
+    background: #1a1a1a;
+    border-radius: 36px;
+    border: 3px solid rgba(255,255,255,0.15);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 0 60px rgba(244,162,97,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-notch {
+    width: 70px;
+    height: 14px;
+    background: #1a1a1a;
+    border-radius: 0 0 12px 12px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  .phone-screen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #0d0d2b 0%, #1a1a4a 50%, #0d2b2b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px 20px;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .phone-app {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: white;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(4px);
+    animation: slide-in 0.5s ease both;
+  }
+  .phone-app:nth-child(1) { animation-delay: 0.3s; }
+  .phone-app:nth-child(2) { animation-delay: 0.5s; }
+  .phone-app:nth-child(3) { animation-delay: 0.7s; }
+  .phone-app:nth-child(4) { animation-delay: 0.9s; }
+
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .app-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .app-dot.teal { background: var(--teal); }
+  .app-dot.gold { background: var(--gold); }
+  .app-dot.red  { background: var(--accent); }
+  .app-dot.blue { background: #457b9d; }
+
+  .phone-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.1em;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  /* ── BIG QUOTE ── */
+  .big-quote {
+    background: var(--accent);
+    color: white;
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .big-quote::before {
+    content: '"';
+    position: absolute;
+    font-family: 'DM Serif Display', serif;
+    font-size: 25rem;
+    line-height: 1;
+    top: -60px;
+    left: -20px;
+    color: rgba(255,255,255,0.08);
+  }
+  .big-quote blockquote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-style: italic;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    line-height: 1.3;
+  }
+  .big-quote cite {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 24px;
+    opacity: 0.7;
+  }
+
+  /* ── CONTENT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section {
+    padding: 80px 0;
+    border-bottom: 1px solid rgba(13,13,13,0.1);
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 28px;
+    color: var(--ink);
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  p {
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    color: #2d2d2d;
+    max-width: 700px;
+  }
+
+  strong { font-weight: 500; color: var(--ink); }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    padding: 48px 40px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    margin-top: 8px;
+  }
+
+  /* ── IDEA CARDS ── */
+  .cards-heading {
+    background: var(--teal);
+    color: white;
+    padding: 64px 60px;
+  }
+  .cards-heading h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .cards-heading p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+    max-width: 600px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .card {
+    padding: 48px 44px;
+    border: 1px solid rgba(13,13,13,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    background: white;
+  }
+  .card:hover { background: #faf8f4; }
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(13,13,13,0.05);
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    line-height: 1;
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .card p {
+    font-size: 0.95rem;
+    color: #555;
+    max-width: 100%;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .card-tag.classroom { background: rgba(42,157,143,0.12); color: var(--teal); }
+  .card-tag.social    { background: rgba(230,57,70,0.1); color: var(--accent); }
+  .card-tag.creative  { background: rgba(244,162,97,0.15); color: #c47c30; }
+
+  /* ── SM SECTION ── */
+  .sm-section {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sm-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(230,57,70,0.15), transparent 55%),
+                radial-gradient(ellipse at 10% 90%, rgba(42,157,143,0.1), transparent 50%);
+  }
+  .sm-section .container { position: relative; z-index: 1; }
+  .sm-section .section-label { color: var(--gold); }
+  .sm-section h2 { color: white; }
+  .sm-section h2 em { color: var(--gold); }
+  .sm-section strong { color: var(--gold); }
+  .sm-section p { color: rgba(255,255,255,0.75); }
+
+  .sm-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .sm-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 28px 28px;
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .sm-card:hover { transform: translateY(-4px); border-color: rgba(244,162,97,0.3); }
+  .sm-card .card-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+  .sm-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .sm-card p { font-size: 0.9rem; color: rgba(255,255,255,0.88); max-width: 100%; }
+
+  .power-statement {
+    margin-top: 48px;
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 32px 36px;
+  }
+  .power-statement p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 100%;
+  }
+
+  /* ── EXELACADEMY CTA ── */
+  .cta-section {
+    background: var(--gold);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'EXEL';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20rem;
+    color: rgba(255,255,255,0.15);
+    position: absolute;
+    right: -40px;
+    bottom: -80px;
+    line-height: 1;
+  }
+  .cta-section .section-label { color: rgba(13,13,13,0.5); }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    max-width: 700px;
+    line-height: 1.05;
+  }
+  .cta-section p {
+    font-size: 1.1rem;
+    color: rgba(13,13,13,0.75);
+    max-width: 580px;
+    margin-top: 20px;
+  }
+  .cta-quest-list {
+    margin: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .quest-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .quest-badge {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    padding: 18px 48px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(13,13,13,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.5);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  footer p { margin: 0; max-width: 100%; color: rgba(245,240,232,0.4); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    .hero-left::after { display: none; }
+    .stat-strip { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .cards-grid { grid-template-columns: 1fr; }
+    .sm-cards { grid-template-columns: 1fr; }
+    .container { padding: 0 24px; }
+    header, footer, .cta-section, .sm-section, .big-quote, .cards-heading { padding-left: 24px; padding-right: 24px; }
+    .section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ExelAcademy</div>
+  <div style="text-transform:uppercase; letter-spacing:0.15em; font-size:0.75rem; opacity:0.6;">Education · Opinion · April 2026</div>
+  <div class="tag">Hot Take</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">⚡ The Great Phone Debate</div>
+    <h1 class="hero-title">
+      Don't Ban
+      <span>the Phone.</span>
+      Teach
+      <span style="color:var(--gold);">the Child.</span>
+    </h1>
+    <p class="hero-subtitle">England just made phone bans in schools the law. Here's why that's the wrong lesson entirely.</p>
+    <div class="hero-meta">
+      <span>By <strong>ExelAcademy</strong></span>
+      <span>·</span>
+      <span>5 min read</span>
+      <span>·</span>
+      <span>April 2026</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="float-icon">📱</div>
+    <div class="float-icon">🎓</div>
+    <div class="float-icon">🚫</div>
+    <div class="float-icon">💡</div>
+    <div class="float-icon">🌍</div>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-app">
+            <div class="app-dot teal">🎯</div>
+            <div><div style="font-weight:500;">Mentimeter Live Poll</div><div style="opacity:0.6;font-size:0.6rem;">Class brainstorm active</div></div>
+          </div>
+          <div class="phone-app">
+            <div class="app-dot gold">🎬</div>
+            <div><div style="font-weight:500;">CapCut Project</div><div style="opacity:0.6;font-size:0.6rem;">Group knowledge vlog</div></div>
+          </div>
+          <div class="phone-app">
+            <div class="app-dot blue">🔍</div>
+            <div><div style="font-weight:500;">AI Research Tool</div><div style="opacity:0.6;font-size:0.6rem;">Lesson prep — 2 min</div></div>
+          </div>
+          <div class="phone-app">
+            <div class="app-dot red">💬</div>
+            <div><div style="font-weight:500;">Anti-Bully Campaign</div><div style="opacity:0.6;font-size:0.6rem;">Student-led · Instagram</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">A Tool. Not A Toy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG QUOTE -->
+<div class="big-quote">
+  <blockquote>
+    "Prohibition without education doesn't build better habits. It just moves the problem somewhere we can't see it."
+    <cite>— The argument they're not having in Parliament</cite>
+  </blockquote>
+</div>
+
+<!-- THE ISSUE -->
+<div class="container">
+  <section class="section">
+    <div class="section-label">The Context</div>
+    <h2>England just passed <em>the law.</em><br>But did they ask the right question?</h2>
+    <p>The UK government has now moved to make phone bans in schools statutory — meaning it's not just guidance, it's the law. Schools are expected to keep phones silent, unseen, and locked away throughout the entire school day. Break time. Lunch. Lessons. All of it.</p>
+    <p>The intentions aren't bad. Protecting kids from cyberbullying, reducing distraction, giving them space to just... be present. Those are real concerns. We don't dismiss them.</p>
+    <p>But here's the thing nobody's saying loudly enough: <strong>the phone isn't the problem. The absence of guidance is.</strong></p>
+    <p>Every child who walks out of that school gate at 3:30pm will have a smartphone in their pocket by 3:31. They will be on TikTok by 3:32. They will be navigating a social media landscape, AI-generated content, group chats, comparison culture, and digital rabbit holes — completely alone. Because we chose to ban rather than teach.</p>
+  </section>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stat-strip">
+  <div class="stat-item">
+    <span class="stat-num">97%</span>
+    <div class="stat-label">of UK teens own a smartphone</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">7hrs</span>
+    <div class="stat-label">average daily screen time, teens</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">0</span>
+    <div class="stat-label">hours of digital literacy required by UK curriculum</div>
+  </div>
+</div>
+
+<!-- THE OPPORTUNITY -->
+<div class="cards-heading">
+  <div class="container">
+    <p class="section-label" style="color:rgba(255,255,255,0.6);">The Opportunity</p>
+    <h2>Imagine If We Used Them Instead</h2>
+    <p>A phone in a student's hand is one of the most powerful learning devices ever created. Here's what a classroom could look like if we leaned in rather than locked out.</p>
+  </div>
+</div>
+
+<div class="cards-grid">
+  <div class="card">
+    <div class="card-num">01</div>
+    <span class="card-icon">📊</span>
+    <h3>Live Word Clouds with Mentimeter</h3>
+    <p>"Scan this QR code and tell me — what do you already know about climate change?" Real-time, anonymous, inclusive. Every voice in the room suddenly matters. Even the quiet ones.</p>
+    <span class="card-tag classroom">Classroom Tool</span>
+  </div>
+  <div class="card">
+    <div class="card-num">02</div>
+    <span class="card-icon">🎬</span>
+    <h3>Video Vlogs with CapCut</h3>
+    <p>Instead of a written essay, students record a 90-second video explaining what they've learned — then the class edits them together into a collective knowledge film. Retention skyrockets. Pride in learning does too.</p>
+    <span class="card-tag creative">Creative Learning</span>
+  </div>
+  <div class="card">
+    <div class="card-num">03</div>
+    <span class="card-icon">🔍</span>
+    <h3>AI-Assisted Research Sprints</h3>
+    <p>"Before we start today's lesson, spend 3 minutes searching this topic — AI, Google, whatever you want. Then tell me the most interesting thing you found." That's not cheating. That's the skill of the future.</p>
+    <span class="card-tag classroom">Classroom Tool</span>
+  </div>
+  <div class="card">
+    <div class="card-num">04</div>
+    <span class="card-icon">🗳️</span>
+    <h3>Student-Led Debate Polls</h3>
+    <p>Use live polling to run real democratic debates in class. Students vote, see results shift in real time, challenge each other's thinking. Democracy isn't just a history lesson when you're living it on your screen.</p>
+    <span class="card-tag creative">Critical Thinking</span>
+  </div>
+</div>
+
+<!-- THE "BUT WHAT ABOUT SOCIAL MEDIA" SECTION -->
+<section class="sm-section">
+  <div class="container">
+    <div class="section-label">The Harder Conversation</div>
+    <h2>Yes — Even <em>Social Media</em><br>Can Be Classroom Gold</h2>
+    <p>Here's where it gets bold. We're not saying let kids scroll TikTok in maths. We're saying use the very platforms that are causing harm as the <strong>subject matter</strong> for teaching empathy, activism, and critical thinking.</p>
+
+    <div class="sm-cards">
+      <div class="sm-card">
+        <span class="card-icon">💜</span>
+        <h3>The Anti-Bullying Campaign Project</h3>
+        <p>Find a real space online where cyberbullying happens. Study it. Understand it. Then design and launch a student-led campaign to counter it — right there on that same platform. Turn passive scrollers into active changemakers.</p>
+      </div>
+      <div class="sm-card">
+        <span class="card-icon">🌱</span>
+        <h3>The Positive Infiltration Mission</h3>
+        <p>Find online communities where teens feel ashamed of their bodies, their bank accounts, their lives. Then build a presence that offers something different — warmth, perspective, possibility. Real kids doing real good in the world.</p>
+      </div>
+      <div class="sm-card">
+        <span class="card-icon">🔎</span>
+        <h3>Media Literacy in Real Time</h3>
+        <p>Show students a viral post. Ask: is this real? How do you know? Who benefits from this being shared? You can't teach critical thinking in a vacuum. You need the actual media they're consuming.</p>
+      </div>
+      <div class="sm-card">
+        <span class="card-icon">🎯</span>
+        <h3>Algorithmic Awareness</h3>
+        <p>Let students map their own "For You" pages — what does it say about them? Who curated this? What do they never see? The algorithm is the most powerful unseen teacher in their life. Let's at least name it.</p>
+      </div>
+    </div>
+
+    <div class="power-statement">
+      <p>"Imagine a class of 30 teenagers who leave school knowing how to spot misinformation, run a community campaign, and build a positive online presence. That's not a distraction from education. That IS education."</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGENCY SECTION -->
+<div class="container">
+  <section class="section">
+    <div class="section-label">The Real Argument</div>
+    <h2>It's About <em>Agency.</em><br>Give It to Them.</h2>
+    <p>We teach children to use a library responsibly. We teach them to cross a road safely. We teach them to handle money, manage relationships, navigate complexity.</p>
+    <p>But the most powerful tool in their hand — the one they will use every single day for the rest of their lives — we decide to pretend doesn't exist while they're in our care?</p>
+    <p>Prohibition is a short cut. It removes the discomfort of having to engage. But it doesn't prepare anyone for anything. Kids need to learn <strong>when</strong> to put the phone down just as much as they need to learn how to use it powerfully.</p>
+    <p>The goal isn't compliance. The goal is wisdom. And wisdom only comes from practice — guided, thoughtful, purposeful practice. That's what school is for.</p>
+  </section>
+</div>
+
+<!-- EXELACADEMY CTA -->
+<section class="cta-section">
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="section-label">ExelAcademy · ExelQuests</div>
+    <h2>We Don't Ban the Tools.<br>We Turn Them Into Quests.</h2>
+    <p>At ExelAcademy, every skill worth having becomes a quest — a real-world challenge with real results. No lectures. No bans. Just doing, learning, and levelling up.</p>
+    <a href="https://exelacademy.com" class="cta-btn" style="margin-top:24px; margin-bottom: 0;">Explore ExelQuests →</a>
+  </div>
+</section>
+
+<!-- QUEST VOTE SECTION -->
+<section class="quest-vote-section">
+  <div class="container">
+    <div class="section-label" style="color:var(--accent);">Help Us Build What's Next</div>
+    <h2 style="font-family:'DM Serif Display',serif; font-size:clamp(2rem,4vw,2.8rem); margin-bottom:16px;">Should We Create These Quests?</h2>
+    <p style="font-size:1.05rem; color:#555; max-width:640px; margin-bottom:48px;">These don't exist yet — but they could. We want to know what <em>you</em> think matters most. Vote on the quests you'd actually take, and help us decide what to build first.</p>
+
+    <div class="vote-cards">
+
+      <div class="vote-card" onclick="vote(this)">
+        <div class="vote-top">
+          <span class="vote-icon">📱</span>
+          <span class="vote-label">PROPOSED QUEST</span>
+        </div>
+        <h3>Smartphones For Good</h3>
+        <p>Learn to use your phone as a force for positive change — in your community, your school, and online. From campaign design to digital activism.</p>
+        <div class="vote-bar-wrap">
+          <div class="vote-bar" style="width:0%"></div>
+        </div>
+        <button class="vote-btn">👍 I'd take this quest</button>
+        <div class="vote-count">0 people interested</div>
+      </div>
+
+      <div class="vote-card" onclick="vote(this)">
+        <div class="vote-top">
+          <span class="vote-icon">🧠</span>
+          <span class="vote-label">PROPOSED QUEST</span>
+        </div>
+        <h3>AI Tools For Learning</h3>
+        <p>Master the tools that are reshaping education and work — how to research smarter, think deeper, and use AI as a collaborator, not a shortcut.</p>
+        <div class="vote-bar-wrap">
+          <div class="vote-bar" style="width:0%"></div>
+        </div>
+        <button class="vote-btn">👍 I'd take this quest</button>
+        <div class="vote-count">0 people interested</div>
+      </div>
+
+      <div class="vote-card" onclick="vote(this)">
+        <div class="vote-top">
+          <span class="vote-icon">🎬</span>
+          <span class="vote-label">PROPOSED QUEST</span>
+        </div>
+        <h3>From Consumer to Creator</h3>
+        <p>Stop scrolling and start making. Learn to build a presence, tell your story, and create content that actually means something — on any platform.</p>
+        <div class="vote-bar-wrap">
+          <div class="vote-bar" style="width:0%"></div>
+        </div>
+        <button class="vote-btn">👍 I'd take this quest</button>
+        <div class="vote-count">0 people interested</div>
+      </div>
+
+      <div class="vote-card" onclick="vote(this)">
+        <div class="vote-top">
+          <span class="vote-icon">🛡️</span>
+          <span class="vote-label">PROPOSED QUEST</span>
+        </div>
+        <h3>Digital Citizen, Real World Impact</h3>
+        <p>Navigate online spaces with confidence and purpose. Understand algorithms, spot misinformation, protect your wellbeing, and lead others to do the same.</p>
+        <div class="vote-bar-wrap">
+          <div class="vote-bar" style="width:0%"></div>
+        </div>
+        <button class="vote-btn">👍 I'd take this quest</button>
+        <div class="vote-count">0 people interested</div>
+      </div>
+
+      <div class="vote-card" onclick="vote(this)">
+        <div class="vote-top">
+          <span class="vote-icon">💜</span>
+          <span class="vote-label">PROPOSED QUEST</span>
+        </div>
+        <h3>Online Kindness Campaign</h3>
+        <p>Find the spaces where people feel small online — then flood them with something better. Design and run a real anti-bullying campaign on live platforms.</p>
+        <div class="vote-bar-wrap">
+          <div class="vote-bar" style="width:0%"></div>
+        </div>
+        <button class="vote-btn">👍 I'd take this quest</button>
+        <div class="vote-count">0 people interested</div>
+      </div>
+
+      <div class="vote-card vote-card--suggest">
+        <div class="vote-top">
+          <span class="vote-icon">✨</span>
+          <span class="vote-label">YOUR IDEA</span>
+        </div>
+        <h3>Got a better idea?</h3>
+        <p>We're building this with our community. What quest do YOU wish existed? Tell us and it might become the next ExelQuest.</p>
+        <textarea class="suggest-input" placeholder="Describe your quest idea..."></textarea>
+        <button class="vote-btn suggest-btn" onclick="submitSuggestion(event)">Send Your Idea →</button>
+        <div class="vote-count suggest-thanks" style="display:none;">🙌 Thank you! We'll be in touch.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    padding-bottom: 80px;
+  }
+  .quest-vote-section {
+    background: #faf8f4;
+    padding: 100px 0;
+    border-top: 3px solid var(--ink);
+  }
+  .vote-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .vote-card {
+    background: white;
+    border: 2px solid rgba(13,13,13,0.1);
+    border-radius: 16px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .vote-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(230,57,70,0.1);
+  }
+  .vote-card.voted {
+    border-color: var(--teal);
+    background: #f0faf9;
+  }
+  .vote-card--suggest {
+    border-style: dashed;
+    border-color: rgba(13,13,13,0.2);
+    cursor: default;
+  }
+  .vote-card--suggest:hover {
+    border-color: var(--gold);
+    box-shadow: 0 12px 32px rgba(244,162,97,0.12);
+  }
+  .vote-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .vote-icon { font-size: 1.6rem; }
+  .vote-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .vote-card--suggest .vote-label { color: var(--gold); }
+  .vote-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .vote-card p {
+    font-size: 0.88rem;
+    color: #666;
+    margin-bottom: 20px;
+    max-width: 100%;
+    line-height: 1.55;
+  }
+  .vote-bar-wrap {
+    background: rgba(13,13,13,0.08);
+    border-radius: 4px;
+    height: 5px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .vote-bar {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+  .vote-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+  }
+  .vote-btn:hover { background: var(--accent); }
+  .vote-card.voted .vote-btn {
+    background: var(--teal);
+    cursor: default;
+  }
+  .vote-count {
+    font-size: 0.78rem;
+    color: #999;
+    text-align: center;
+    margin-top: 10px;
+    min-height: 18px;
+  }
+  .suggest-input {
+    width: 100%;
+    border: 1px solid rgba(13,13,13,0.15);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    resize: none;
+    height: 80px;
+    margin-bottom: 14px;
+    background: #faf8f4;
+  }
+  .suggest-input:focus { outline: none; border-color: var(--gold); }
+  .suggest-btn { background: var(--gold); color: var(--ink); }
+  .suggest-btn:hover { background: #e08c47; }
+  @media (max-width: 900px) {
+    .vote-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .vote-cards { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const votes = [0, 0, 0, 0, 0];
+  const total = [0, 0, 0, 0, 0];
+
+  function vote(card) {
+    if (card.classList.contains('vote-card--suggest')) return;
+    if (card.classList.contains('voted')) return;
+    card.classList.add('voted');
+
+    const cards = document.querySelectorAll('.vote-card:not(.vote-card--suggest)');
+    const idx = Array.from(cards).indexOf(card);
+    votes[idx]++;
+
+    // Update all bars relative to max votes
+    const max = Math.max(...votes, 1);
+    cards.forEach((c, i) => {
+      const bar = c.querySelector('.vote-bar');
+      const count = c.querySelector('.vote-count');
+      bar.style.width = (votes[i] / max * 100) + '%';
+      count.textContent = votes[i] === 1 ? '1 person interested' : votes[i] + ' people interested';
+    });
+
+    const btn = card.querySelector('.vote-btn');
+    btn.textContent = '✅ You\'re in!';
+  }
+
+  function submitSuggestion(e) {
+    e.stopPropagation();
+    const card = e.target.closest('.vote-card--suggest');
+    const input = card.querySelector('.suggest-input');
+    if (!input.value.trim()) { input.focus(); return; }
+    input.style.display = 'none';
+    e.target.style.display = 'none';
+    card.querySelector('.suggest-thanks').style.display = 'block';
+  }
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">ExelAcademy</div>
+    <p style="margin-top:6px;">Teaching real-world skills for a real world that runs on smartphones.</p>
+  </div>
+  <div style="text-align:right;">
+    <p>exelacademy.com</p>
+    <p style="margin-top:4px;">© 2026 · All rights reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>
